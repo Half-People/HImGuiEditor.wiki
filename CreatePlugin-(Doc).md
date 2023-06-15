@@ -1,4 +1,3 @@
-:)wait a second in production
 
 ### 1.Go to Download the source code project
 ![image](https://github.com/Half-People/HImGuiEditor/assets/56476339/ceeb31b0-0519-4e39-bb83-4ee932a9b402)
