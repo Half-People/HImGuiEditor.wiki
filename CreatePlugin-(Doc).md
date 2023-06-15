@@ -19,6 +19,7 @@ Remember to enter the project path :HImGuiEditor-main\HalfPeopleStudioImGuiEdito
 ### 7.If the plug-in has a third-party library file that needs to be output, please place it in the content.If not you can do without creating content folder .The Md file is just because the one I created on Github does is work
 ![image](https://github.com/Half-People/HImGuiEditor/assets/56476339/2592d2b0-a939-4f2f-846e-6cada703a25a)
 
+## 8.Now you can open your project to try it out :)
 
 
 
