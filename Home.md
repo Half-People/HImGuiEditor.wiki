@@ -1,2 +1,2 @@
-Welcome to the HImGuiEditor wiki!
+third-party plug-ins []
 
