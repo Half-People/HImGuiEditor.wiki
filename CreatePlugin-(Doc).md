@@ -13,5 +13,8 @@ Remember to enter the project path :HImGuiEditor-main\HalfPeopleStudioImGuiEdito
 ### 5.Modify plugin information
 ![image](https://github.com/Half-People/HImGuiEditor/assets/56476339/42dd1912-820a-4fcb-9d1d-93419175b151)
 
+### 6.The layout arrives in the editor
+![image](https://github.com/Half-People/HImGuiEditor/assets/56476339/0de81d39-ba4c-4a93-94d2-65bc9e9339cb)
+
 
 
