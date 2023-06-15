@@ -9,7 +9,7 @@ Remember to enter the project path :HImGuiEditor-main\HalfPeopleStudioImGuiEdito
 
 ### 4.CreatePlugin
 - [Create plugins without third party library files](https://github.com/Half-People/HImGuiEditor/wiki/Create-plugins-without-third-party-library-files)
-- [Create plugins without third party library files](https://github.com/Half-People/HImGuiEditor/wiki/Create-plugins-without-third-party-library-files)
+- [Create plugins have third party library files](https://github.com/Half-People/HImGuiEditor/wiki/Create-plugins-without-third-party-library-files)
 
 ### 5.Modify plugin information
 ![image](https://github.com/Half-People/HImGuiEditor/assets/56476339/42dd1912-820a-4fcb-9d1d-93419175b151)
