@@ -16,5 +16,9 @@ Remember to enter the project path :HImGuiEditor-main\HalfPeopleStudioImGuiEdito
 ### 6.The layout arrives in the editor
 ![image](https://github.com/Half-People/HImGuiEditor/assets/56476339/0de81d39-ba4c-4a93-94d2-65bc9e9339cb)
 
+### 7.If the plug-in has a third-party library file that needs to be output, please place it in the content.If not you can do without creating content folder .The Md file is just because the one I created on Github does not work
+![image](https://github.com/Half-People/HImGuiEditor/assets/56476339/2592d2b0-a939-4f2f-846e-6cada703a25a)
+
+
 
 
