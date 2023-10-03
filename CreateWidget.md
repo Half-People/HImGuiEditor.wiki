@@ -1,7 +1,7 @@
 # CreateWidget
 You can go to [Object/DefaultWidget.h](https://github.com/Half-People/HImGuiEditor/blob/main/HalfPeopleStudioImGuiEditor/DefaultWidget.h) in the main project to see more examples :)
 
-1.create your WidgetClass
+### 1.create your WidgetClass
 ```cpp
 /*Your Widget Calss Name*/
 class MyWidget :public HWidget
@@ -44,7 +44,7 @@ private:
 };
 ```
 
-2.Add basic information
+### 2.Add basic information
 ```cpp
 //Required  Since the project contains a translation function, it needs to have two Widget names.
 static std::string MyWidgetName = "MyWidget";
@@ -95,7 +95,7 @@ class MyWidget :public HWidget
     }
 ```
 
-3.Add Widget icon
+### 3.Add Widget icon
 ```cpp
 	virtual void DrawIconForControlPanel()override
 	{
@@ -105,11 +105,11 @@ class MyWidget :public HWidget
 		return;
 	}
 ```
-4.Create own class
+### 4.Create own class
 ```cpp
 virtual HWidget* CreateSelfClass()override { return new MyWidget()/*return new Your Class();*/; }
 ```
-5.Define required variables
+### 5.Define required variables
 ```cpp
 class MyWidget :public HWidget
 {
@@ -125,7 +125,7 @@ private:
 };
 
 ```
-6.Drawing details panel editable content
+### 6.Drawing details panel editable content
 ```cpp
 	virtual void DetailPanelWidget()override
 	{
@@ -150,7 +150,7 @@ private:
 		return;
 	}
 ```
-7. save data
+### 7. save data
 ``` cpp
 	virtual json Copy()override {
 		json J;
@@ -165,7 +165,7 @@ private:
 		return J;
 	}
 ```
-8.load data
+### 8.load data
 ```cpp
 	virtual void Paste(json Data)override {
 		PrePaste(Data);
@@ -184,7 +184,7 @@ private:
 		return;
 	}
 ```
-9.Draw in the main window
+### 9.Draw in the main window
 ``` cpp
 	virtual void Draw()override
 	{
@@ -211,3 +211,21 @@ This code is `Draw`function in `Child Widget`
 		return;
 	}
 ```
+### 10.output code
+If you have content, you can use `std::string GetItemsExport(std::string Offset)` this function to obtain the output code of the content.
+```cpp
+	virtual std::string Export(std::string Offset) override
+	{
+		std::string RandText = GetRandText((int)this);
+		std::string SaveExportText;
+		//static float DragFloat__HV_ = _THV_;
+		SaveExportText.append("\n").append(Offset).append("static float DragFloat_").append(RandText).append(" = ").append(std::to_string(0)).append(";");
+		//if(DragFloat(_HV_,DragFloat__HV_ ,_THV_,_THV_,_THV_,_HV_,_THV_))
+		SaveExportText.append("\n").append(Offset).append("if(DragFloat(").append(TextData).append(",&DragFloat_").append(RandText).append(" ,").append(std::to_string(Speed)).append(",").append(std::to_string(Mmin)).append(",").append(std::to_string(Mmax)).append(",\"").append(Mformat).append("\",").append(std::to_string(Mflage)).append("))");
+		//{
+		SaveExportText.append("\n").append(Offset).append("{");
+		//}
+		SaveExportText.append("\n").append(Offset).append("}");
+		return SaveExportText;
+	}
+```cpp
