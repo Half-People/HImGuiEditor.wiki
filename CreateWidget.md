@@ -3,7 +3,8 @@ You can go to [Object/DefaultWidget.h](https://github.com/Half-People/HImGuiEdit
 
 1.create your WidgetClass
 ```cpp
-class MyWidget /*Your Widget Calss Name*/:public HWidget
+/*Your Widget Calss Name*/
+class MyWidget :public HWidget
 {
 public:
 	MyWidget/*Your Widget Calss Name*/()
