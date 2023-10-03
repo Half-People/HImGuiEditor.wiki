@@ -47,7 +47,7 @@ private:
 2.Add basic information
 ```cpp
 //Required  Since the project contains a translation function, it needs to have two Widget names.
-static std::string MyWidget = "MyWidget";
+static std::string MyWidgetName = "MyWidget";
 static std::string MyWidgetID = "MyWidget";
 //Optional
 //Can be used alone
@@ -80,7 +80,17 @@ class MyWidget :public HWidget
 {
     MyWidget()
     {
-
-
+        //Required
+        WidgetName = &MyWidgetName;
+        WidgetNameID = &MyWidgetID;
+        // Modify available movement methods
+        HArrowFlag = HArrow_SizeFlag_Default; //e.g. HArrow_SizeFlag_NotResize  HArrow_SizeFlag_OnlyX  HArrow_SizeFlag_Default
+        //Optional  Configure according to the variables you configured above
+        Inculd = &MyWidgetInculd ;
+        RequestCompileFile = &MyWidgetRequestCompileFile ;
+        Lib = &MyWidgetLib ;
+        Function = &MyWidgetFunction ;
+        LibPath = &MyWidgetLibPath ;
+        InculdPath = &MyWidgetInculdPath ;
     }
 ```
