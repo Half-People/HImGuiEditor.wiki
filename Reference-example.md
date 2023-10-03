@@ -1,4 +1,4 @@
-```
+```cpp
 static std::string DefaultWidgetButton = "Button";
 static std::string DefaultWidgetButtonID = "Button";
 class Button :public HWidget
