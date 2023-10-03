@@ -43,3 +43,25 @@ private:
 //What variables this Widget needs to input or use can be added here.    e.g. int index = 0;
 };
 ```
+
+2.Add basic information
+```cpp
+//Required  Since the project contains a translation function, it needs to have two Widget names.
+static std::string MyWidget = "MyWidget";
+static std::string MyWidgetID = "MyWidget";
+//Optional
+static std::vector<std::string> MyWidgetInculd = {
+    .../*.h file*/
+}
+static std::vector<std::string> MyWidgetRequestCompileFile = {
+    .../*.cpp file*/
+}
+
+class MyWidget :public HWidget
+{
+    MyWidget()
+    {
+
+
+    }
+```
