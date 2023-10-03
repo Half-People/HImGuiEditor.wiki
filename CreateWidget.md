@@ -51,6 +51,10 @@ static std::string MyWidget = "MyWidget";
 static std::string MyWidgetID = "MyWidget";
 //Optional
 //Can be used alone
+static std::string MyWidgetInculdPath = "/*Need to use local path*/";
+//Can be used alone
+static std::string MyWidgetLibPath = "/*Need to use local path*/";
+//Can be used alone
 static std::vector<std::string> MyWidgetInculd = {
     .../*.h file*/
 };
