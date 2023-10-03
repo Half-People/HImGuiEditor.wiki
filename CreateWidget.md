@@ -150,3 +150,64 @@ private:
 		return;
 	}
 ```
+7. save data
+``` cpp
+	virtual json Copy()override {
+		json J;
+		PreCopy(J);
+		J["WidgetTitle"] = Title;
+		J["Buff"] = DragBuff;
+		J["MSpeed"] = Speed;
+		J["SMin"] = Mmin;
+		J["SMax"] = Mmax;
+		J["Format"] = Mformat;
+		J["Flage"] = Mflage;
+		return J;
+	}
+```
+8.load data
+```cpp
+	virtual void Paste(json Data)override {
+		PrePaste(Data);
+		std::string ST = Data["WidgetTitle"];
+		strcpy_s(Title, 200, ST.c_str());
+
+		DragBuff = Data["Buff"];
+		Speed = Data["MSpeed"];
+		Mmin = Data["SMin"];
+		Mmax = Data["SMax"];
+		ST = Data["Format"];
+		strcpy_s(Mformat, ST.c_str());
+
+		Mflage = Data["Flage"];
+
+		return;
+	}
+```
+9.Draw in the main window
+``` cpp
+	virtual void Draw()override
+	{
+		DrawPreLogic();
+		ImGui::SetNextItemWidth(WidgetSize.x);
+		ImGui::DragInt(std::string(Title).append("###").append(std::to_string((int)this)).c_str()/*You can also use "GetID"function (Deprecated)*/, &DragBuff, Speed, Mmin, Mmax, Mformat, Mflage);
+		DrawLogicTick();
+		return;
+	}
+```
+------------------------------------------------
+If your Widget can place content, you can refer to the following code 
+This code is `Draw`function in `Child Widget`
+```cpp
+	virtual void Draw()override
+	{
+		DrawPreLogic();
+		if (ImGui::BeginChild(GetID().c_str(), WidgetSize, border, ChildFlag))
+		{
+			HWidgetDragSpace(Content);// << -- Add the ability to place content   The "Content" variable has been defined in "HWidget"
+		}
+		ImGui::EndChild();
+		DrawLogicTick();
+		return;
+	}
+```
