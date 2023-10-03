@@ -215,17 +215,36 @@ This code is `Draw`function in `Child Widget`
 If you have content, you can use `std::string GetItemsExport(std::string Offset)` this function to obtain the output code of the content.
 ```cpp
 	virtual std::string Export(std::string Offset) override
-	{
+	{       
+                //Get variable names that will not be repeated
 		std::string RandText = GetRandText((int)this);
-		std::string SaveExportText;
-		//static float DragFloat__HV_ = _THV_;
-		SaveExportText.append("\n").append(Offset).append("static float DragFloat_").append(RandText).append(" = ").append(std::to_string(0)).append(";");
-		//if(DragFloat(_HV_,DragFloat__HV_ ,_THV_,_THV_,_THV_,_HV_,_THV_))
-		SaveExportText.append("\n").append(Offset).append("if(DragFloat(").append(TextData).append(",&DragFloat_").append(RandText).append(" ,").append(std::to_string(Speed)).append(",").append(std::to_string(Mmin)).append(",").append(std::to_string(Mmax)).append(",\"").append(Mformat).append("\",").append(std::to_string(Mflage)).append("))");
-		//{
+                HVariableExport HV;
+                HV.VariableCode.append("\nstatic int DragInt_").append(RandText).append(" = ").append(std::to_string(DragBuff)).append(";");
+                //Added to the global variables in the variable file  (If you do not use EVariable, you can also use ECacheVariable.
+ECacheVariable is designed to save global data using binary saves such as fonts or images.)
+                EVariable.push_back(HV);
+                
+                //You can add an initializer definition here if needed
+                //Normally it should be used, for example, to initialize image variable data, etc. The following is the simplest way to use it.
+                //e.g. InitializationCodes.push_back(std::string("\nDragInt_").append(RandText).append(" = 25;");
+
+                std::string SaveExportText;
+		SaveExportText.append("\n").append(Offset).append("if(DragInt(\"").append(TextData).append("\",&DragInt_").append(RandText).append(" ,").append(std::to_string(Speed)).append(",").append(std::to_string(Mmin)).append(",").append(std::to_string(Mmax)).append(",\"").append(Mformat).append("\",").append(std::to_string(Mflage)).append("))");
 		SaveExportText.append("\n").append(Offset).append("{");
-		//}
 		SaveExportText.append("\n").append(Offset).append("}");
 		return SaveExportText;
 	}
 ```cpp
+---------------------------------
+This function will output
+variable.h
+```cpp
+static int DragInt_OtkCP = 0;
+```
+Widget.cpp
+```cpp
+if(DragInt("DragInt",&DragInt_OtkCP,1,-1000,10000,"% .3f",0))
+{
+}
+```
+
