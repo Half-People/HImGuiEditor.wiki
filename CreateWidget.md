@@ -50,13 +50,28 @@ private:
 static std::string MyWidget = "MyWidget";
 static std::string MyWidgetID = "MyWidget";
 //Optional
+//Can be used alone
 static std::vector<std::string> MyWidgetInculd = {
     .../*.h file*/
-}
+};
+//Can be used alone
 static std::vector<std::string> MyWidgetRequestCompileFile = {
     .../*.cpp file*/
-}
-
+};
+//Need to cooperate MyWidgetInculd for use
+static std::string MyWidgetLib = 
+"... /*single lib : e.g. #pragma comment(lib,"Test.lib")     multiple lib : #pragma comment(lib,"Test.lib") \n #pragma comment(lib,"Test1.lib") */";
+//Can be used alone
+//Some small Widgets that can be implemented with just one function can add the function here
+static std::string MyWidgetFunction = R("
+...
+//e.g. namespace HEditor {
+//    void DrawHButton(){
+//        ImGui::Button("Hello Wrold");
+//        ImGui::Text("(●'◡'●)");
+//    }
+//}
+");
 class MyWidget :public HWidget
 {
     MyWidget()
