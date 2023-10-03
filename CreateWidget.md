@@ -94,3 +94,59 @@ class MyWidget :public HWidget
         InculdPath = &MyWidgetInculdPath ;
     }
 ```
+
+3.Add Widget icon
+```cpp
+	virtual void DrawIconForControlPanel()override
+	{
+                //The icon does not need to be interactive, so if it needs a value, you can create a variable here
+                //e.g. int DemoInt = 0;
+                //ImGui::DragInt("DragInt",&DemoInt);
+		return;
+	}
+```
+4.Create own class
+```cpp
+virtual HWidget* CreateSelfClass()override { return new MyWidget()/*return new Your Class();*/; }
+```
+5.Define required variables
+```cpp
+class MyWidget :public HWidget
+{
+   ...
+private:
+	char Title[200] = { "DragInt" };
+	Int DragBuffer;
+	float Speed = 1;
+	int Mmin = 0;
+	int Mmax = 10;
+	char Mformat[200] = { "% .3f" };
+	ImGuiSliderFlags Mflage;
+};
+
+```
+6.Drawing details panel editable content
+```cpp
+	virtual void DetailPanelWidget()override
+	{
+
+		ImGui::InputText("Title", Title, sizeof(Title));
+		ImGui::DragFloat("Speed", &Speed, 0.1, 0.01, 100000);
+		ImGui::DragInt("min", &Mmin, 0.1, -100000);
+		ImGui::DragFloat("max", &Mmax, 0.1, 0, 100000);
+		ImGui::InputText("format", Mformat, sizeof(Mformat));
+
+		if (ImGui::TreeNode("Flags"))
+		{
+			ImGui::CheckboxFlags("ImGuiSliderFlags_None           ", &Mflage, ImGuiSliderFlags_None);
+			ImGui::CheckboxFlags("ImGuiSliderFlags_AlwaysClamp    ", &Mflage, ImGuiSliderFlags_AlwaysClamp);
+			ImGui::CheckboxFlags("ImGuiSliderFlags_Logarithmic    ", &Mflage, ImGuiSliderFlags_Logarithmic);
+			ImGui::CheckboxFlags("ImGuiSliderFlags_NoRoundToFormat", &Mflage, ImGuiSliderFlags_NoRoundToFormat);
+			ImGui::CheckboxFlags("ImGuiSliderFlags_NoInput        ", &Mflage, ImGuiSliderFlags_NoInput);
+			ImGui::CheckboxFlags("ImGuiSliderFlags_InvalidMask_   ", &Mflage, ImGuiSliderFlags_InvalidMask_);
+			ImGui::TreePop();
+		}
+
+		return;
+	}
+```
