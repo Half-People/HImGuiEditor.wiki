@@ -8,8 +8,7 @@ Remember to enter the project path :HImGuiEditor-main\HalfPeopleStudioImGuiEdito
 ![image](https://github.com/Half-People/HImGuiEditor/assets/56476339/9a8913ad-9be2-4017-9523-e1bee6663c16)
 
 ### 4.CreatePlugin
-- [CreateWidget](https://github.com/Half-People/HImGuiEditor/wiki/Create-plugins-without-third-party-library-files)
-
+- [CreateWidget](https://github.com/Half-People/HImGuiEditor/wiki/CreateWidget)
 ### 5.Modify plugin information
 ![image](https://github.com/Half-People/HImGuiEditor/assets/56476339/42dd1912-820a-4fcb-9d1d-93419175b151)
 
