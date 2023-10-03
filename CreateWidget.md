@@ -234,7 +234,7 @@ ECacheVariable is designed to save global data using binary saves such as fonts 
 		SaveExportText.append("\n").append(Offset).append("}");
 		return SaveExportText;
 	}
-```cpp
+```
 ---------------------------------
 This function will output
 variable.h
