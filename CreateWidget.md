@@ -1,6 +1,6 @@
 # CreateWidget
-You can go to [Object/DefaultWidget.h](https://github.com/Half-People/HImGuiEditor/blob/main/HalfPeopleStudioImGuiEditor/DefaultWidget.h) in the main project to see more examples :)    or   [PluginMain/HPlugin.h](https://github.com/Half-People/HImGuiEditor/blob/main/HalfPeopleStudioImGuiEditor/Plugin/Plugin-Example/HImGuiEditorPlugin/HImGuiEditorPlugin/HPlugin.h)
-## [Reference Example](https://github.com/Half-People/HImGuiEditor/wiki/Reference-example) in the PluginExample project to see more examples :)
+You can go to [Object/DefaultWidget.h](https://github.com/Half-People/HImGuiEditor/blob/main/HalfPeopleStudioImGuiEditor/DefaultWidget.h) in the main project    or   [PluginMain/HPlugin.h](https://github.com/Half-People/HImGuiEditor/blob/main/HalfPeopleStudioImGuiEditor/Plugin/Plugin-Example/HImGuiEditorPlugin/HImGuiEditorPlugin/HPlugin.h)in the PluginExample project to see more examples :)
+## [Reference Example](https://github.com/Half-People/HImGuiEditor/wiki/Reference-example)
 
 ### 1.create your WidgetClass
 ```cpp
