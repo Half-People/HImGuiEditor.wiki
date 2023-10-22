@@ -37,7 +37,7 @@ public:
 	}
 	virtual void Paste(json Data)override {
 		PrePaste(Data);
-                // Load all variables Save used by Widget  e.g. index = Data["Index"]; 
+                // Load all variables Save used by Widget  e.g. index = Data["Index"];   HVFloat * Value;
 		return;
 	}
 private:
