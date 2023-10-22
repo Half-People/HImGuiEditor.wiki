@@ -193,12 +193,12 @@ public:
 	}
 
 
-	ImVec4* /*<-*/ Get()
+	ImVec4* Get()/*<-*/
 	{
 		return (ImVec4*)/*<-*/Data;
 	}
 	//Here you can optionally refer to the definition like this .It will be more convenient to use if defined in this way 
-        ImVec4&/*<-*/ Get()
+        ImVec4& Get()/*<-*/
 	{
 		return &*(ImVec4*)/*<-*/Data;
 	}
