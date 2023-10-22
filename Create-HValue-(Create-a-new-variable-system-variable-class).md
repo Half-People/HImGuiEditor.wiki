@@ -193,7 +193,7 @@ public:
 	}
 
 
-	ImVec4*/*<-*/ Get()
+	ImVec4* /*<-*/ Get()
 	{
 		return (ImVec4*)/*<-*/Data;
 	}
