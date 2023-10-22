@@ -93,7 +93,17 @@ class MyWidget :public HWidget
         Function = &MyWidgetFunction ;
         LibPath = &MyWidgetLibPath ;
         InculdPath = &MyWidgetInculdPath ;
+
+        //Latest variable system  (Use only in the following situations : The data in this ImGui Widget is an item, not a variable in the editor. )
+        DragBuffer= new HVInt(""/*ValueName*/);
+        //Since this variable must output a variable, it needs to be modified. The next line is the modified result. If it is not necessary to output the variable, just do it like the previous line.
+        DragBuffer= new HVInt(""/*ValueName*/,0/*init value*/,true/*ExposedAsVariable*/,false/*can choose can Exposed As Variable*/);
+        HValues.AddHValue(DragBuffer); // Add to data set
     }
+private:
+    //Latest variable system  (Use only in the following situations : The data in this ImGui Widget is an item, not a variable in the editor. )
+    HVInt * DragBuffer;
+}
 ```
 
 ### 3.Add Widget icon
@@ -136,6 +146,9 @@ private:
 		ImGui::DragInt("min", &Mmin, 0.1, -100000);
 		ImGui::DragFloat("max", &Mmax, 0.1, 0, 100000);
 		ImGui::InputText("format", Mformat, sizeof(Mformat));
+                
+                ImGui::DragInt("Value",&DragBuffer);//old variable system
+                DragBuffer->Draw("Value",this)//New variable system
 
 		if (ImGui::TreeNode("Flags"))
 		{
@@ -157,7 +170,8 @@ private:
 		json J;
 		PreCopy(J);
 		J["WidgetTitle"] = Title;
-		J["Buff"] = DragBuff;
+		J["Buff"] = DragBuff;//old variable system
+                                     //The new variable system does not require
 		J["MSpeed"] = Speed;
 		J["SMin"] = Mmin;
 		J["SMax"] = Mmax;
@@ -173,7 +187,8 @@ private:
 		std::string ST = Data["WidgetTitle"];
 		strcpy_s(Title, 200, ST.c_str());
 
-		DragBuff = Data["Buff"];
+		DragBuff = Data["Buff"];//old variable system
+                                        //The new variable system does not require
 		Speed = Data["MSpeed"];
 		Mmin = Data["SMin"];
 		Mmax = Data["SMax"];
@@ -191,7 +206,7 @@ private:
 	{
 		DrawPreLogic();
 		ImGui::SetNextItemWidth(WidgetSize.x);
-		ImGui::DragInt(std::string(Title).append("###").append(std::to_string((int)this)).c_str()/*You can also use "GetID"function (Deprecated)*/, &DragBuff, Speed, Mmin, Mmax, Mformat, Mflage);
+		ImGui::DragInt(std::string(Title).append("###").append(std::to_string((int)this)).c_str()/*You can also use "GetID"function (Deprecated)*/, &DragBuff/*old variable system*/    DragBuff->Get()/*New variable system*/, Speed, Mmin, Mmax, Mformat, Mflage);
 		DrawLogicTick();
 		return;
 	}
@@ -203,7 +218,7 @@ This code is `Draw`function in `Child Widget`
 	virtual void Draw()override
 	{
 		DrawPreLogic();
-		if (ImGui::BeginChild(GetID().c_str(), WidgetSize, border, ChildFlag))
+		if (ImGui::BeginChild(GetID().c_str(), *WidgetSize->Get(), border, ChildFlag))
 		{
 			HWidgetDragSpace(Content);// << -- Add the ability to place content   The "Content" variable has been defined in "HWidget"
 		}
@@ -217,7 +232,10 @@ If you have content, you can use `std::string GetItemsExport(std::string Offset)
 ```cpp
 	virtual std::string Export(std::string Offset) override
 	{       
-                //Get variable names that will not be repeated
+                 
+                //Get variable names that will not be repeated  old variable system
+                // (Of course it is also applicable now for saving.You want to control higher variables)
+                // The new variable system does not need to be added here. It will be automatically completed after the data is uploaded.
 		std::string RandText = GetRandText((int)this);
                 HVariableExport HV;
                 HV.VariableCode.append("\nstatic int DragInt_").append(RandText).append(" = ").append(std::to_string(DragBuff)).append(";");
@@ -225,12 +243,16 @@ If you have content, you can use `std::string GetItemsExport(std::string Offset)
 ECacheVariable is designed to save global data using binary saves such as fonts or images.)
                 EVariable.push_back(HV);
                 
+
                 //You can add an initializer definition here if needed
                 //Normally it should be used, for example, to initialize image variable data, etc. The following is the simplest way to use it.
                 //e.g. InitializationCodes.push_back(std::string("\nDragInt_").append(RandText).append(" = 25;");
 
                 std::string SaveExportText;
-		SaveExportText.append("\n").append(Offset).append("if(DragInt(\"").append(TextData).append("\",&DragInt_").append(RandText).append(" ,").append(std::to_string(Speed)).append(",").append(std::to_string(Mmin)).append(",").append(std::to_string(Mmax)).append(",\"").append(Mformat).append("\",").append(std::to_string(Mflage)).append("))");
+               //old variable system		 
+              SaveExportText.append("\n").append(Offset).append("if(ImGui::DragInt(\"").append(TextData).append("\",&DragInt_").append(RandText).append(" ,").append(std::to_string(Speed)).append(",").append(std::to_string(Mmin)).append(",").append(std::to_string(Mmax)).append(",\"").append(Mformat).append("\",").append(std::to_string(Mflage)).append("))");
+               //New variable system
+              SaveExportText.append("\n").append(Offset).append("if(ImGui::DragInt(\"").append(TextData).append("\",&").append(DragBuff->AutoGetOutputValue(this)).append(" ,").append(std::to_string(Speed)).append(",").append(std::to_string(Mmin)).append(",").append(std::to_string(Mmax)).append(",\"").append(Mformat).append("\",").append(std::to_string(Mflage)).append("))");
 		SaveExportText.append("\n").append(Offset).append("{");
 		SaveExportText.append("\n").append(Offset).append("}");
 		return SaveExportText;
